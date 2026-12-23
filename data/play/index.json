@@ -1,0 +1,1 @@
+[{"id": "wires-0063", "task": "wires", "model": "qwen3omni_instruct"}, {"id": "word-0052", "task": "word", "model": "gemma4_nothink"}, {"id": "stroop-0015", "task": "stroop", "model": "gemma4_think"}, {"id": "symbols-0031", "task": "symbols", "model": "qwen3omni_instruct"}]

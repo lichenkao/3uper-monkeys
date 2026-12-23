@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" data-page="benchmark" data-base="../">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmark | 3uper Monkeys</title>
+<meta name="description" content="Browse the seven task types and the paired pictures that DEAF and MUTE receive.">
+<link rel="stylesheet" href="../assets/css/site.css"><link rel="stylesheet" href="../assets/css/benchmark.css">
+</head>
+<body>
+<header class="top"></header>
+<main class="wrap">
+<div class="ttl"><h1>Benchmark</h1><p class="soft">7 task types, 1,400 puzzles in the dataset. This page shows the 700 that the teams played.</p></div>
+<div class="tabs scroll" id="tabs" role="group" aria-label="Task type"></div>
+<div class="seg pics" id="pics" role="group" aria-label="Pictures"></div>
+<section class="pair" id="pair" aria-live="polite"></section>
+<div class="step"><button class="btn ghost" id="prev"></button><label class="sel"><span>Puzzle</span><input id="num" type="number" min="0" max="99" inputmode="numeric"><span id="of"></span></label><button class="btn ghost" id="next"></button></div>
+<section class="info"><div id="rule"></div><div id="vis"></div><div id="ended"></div></section>
+<section><h2 class="swash">All seven task types</h2><div class="all" id="all"></div></section>
+<section class="made"><div><h2 class="swash">How the puzzles are made</h2><ol class="pipe" id="pipe"></ol><p class="fine">Reviewers and model runs feed back into the task design. Every puzzle has exactly one answer, except Maze, where any walk that reaches the goal without hitting a wall counts.</p></div>
+<div><h3>One agent with all the information</h3><p class="fine">Success rate (%) of a single Qwen3-Omni 30B that sees both the bomb and the manual, on 200 puzzles per task. The dashed line is random guessing. Numbers from the project poster.</p><div class="legend"><span><i style="background:#944d22"></i>Thinking, 83.9% overall</span><span><i style="background:#d0a040"></i>Instruct, 50.2% overall</span></div><div class="cols" id="cols"></div></div></section>
+<dialog id="big"><div></div><button class="icb" aria-label="Close"></button></dialog>
+</main>
+<footer></footer>
+<script type="module" src="../assets/js/benchmark.js"></script>
+</body>
+</html>

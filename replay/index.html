@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" data-page="replay" data-base="../">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replay | 3uper Monkeys</title>
+<meta name="description" content="Step through any of the 11,200 recorded games, message by message, from each monkey's point of view.">
+<link rel="stylesheet" href="../assets/css/site.css"><link rel="stylesheet" href="../assets/css/replay.css">
+</head>
+<body>
+<header class="top"></header>
+<main class="wrap">
+<div class="ttl"><h1>Trajectory Explorer</h1><p class="soft">Every game here really happened. Pick one, or start from an outcome.</p></div>
+<div class="filters" id="filters">
+  <label class="sel"><span>Model</span><select id="model"></select></label>
+  <label class="sel"><span>Task</span><select id="task"></select></label>
+  <label class="sel"><span>Channel</span><select id="channel"></select></label>
+  <label class="sel"><span>Outcome</span><select id="out"></select></label>
+  <label class="sel"><span>Puzzle</span><select id="inst"></select></label>
+  <button class="btn ghost" id="link"></button>
+</div>
+<div class="duo"><section><div class="stagebox" id="stage"></div><div class="views"><div class="pills" id="views" role="group" aria-label="Point of view"></div></div></section>
+<section class="logbox"><h2>Event log</h2><div class="log" id="log" tabindex="0" aria-label="Event log"></div></section></div>
+<section class="tl"><div class="ctl"><h2>Event timeline</h2><button class="icb main" id="play"></button><button class="icb" id="prev" aria-label="Previous event"></button><button class="icb" id="next" aria-label="Next event"></button><label class="sel"><span>Speed</span><select id="rate"><option value="1">1x</option><option value="1.5">1.5x</option><option value="2">2x</option></select></label><button class="btn ghost" id="snd" aria-pressed="true"></button><span class="fine" id="vnote"></span></div><div class="scroll" id="track"></div></section>
+<section class="what" id="what"></section>
+<section class="cmp"><div class="ctl"><h2>Same puzzle, another team</h2><label class="sel"><span>Compare with</span><select id="other"></select></label><a class="btn ghost" id="swap" href="#">Open that game</a></div><div class="scroll" id="track2"></div><p class="fine" id="cnote"></p></section>
+</main>
+<footer></footer>
+<script type="module" src="../assets/js/replay.js"></script>
+</body>
+</html>
