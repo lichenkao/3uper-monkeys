@@ -25,21 +25,25 @@ export function fill(svg, {task, bomb, manual}) {
 const HIT = {deaf: [322, 18, 520, 340], blind: [136, 316, 344, 342], mute: [728, 304, 366, 352]};
 const PILL = {deaf: [344, 44], blind: [122, 342], mute: [1034, 352]};
 const names = () => Object.entries(PILL).map(([r, [x, y]]) => `<g class="nm nm-${r}" data-r="${r}" transform="translate(${x} ${y})"><g><rect x="-56" y="-23" width="112" height="46" rx="23" stroke="${ROLE_COLOR[r]}" stroke-width="4"/><text y="9" text-anchor="middle" font-size="25" font-weight="700">${r.toUpperCase()}</text></g></g>`).join('');
+const FIGS = new URL('../figs/', import.meta.url).href;
+const FIGURE = {deaf: [395, 34, 226, 267], blind: [136, 321, 229, 268], mute: [853, 306, 234, 275]};
+const figure = (name, x, y, w, h) => `<image href="${FIGS}${name}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>`;
 /** The scene. Fill it with fill(). pick: the three stations are buttons (data-r). Groups .st-deaf .st-mute .st-blind .bomb .route-xy are for CSS. */
-export function room({id = 'room', pick = false} = {}) {
+export function room({id = 'room', pick = false, illustrated = false} = {}) {
   const st = r => `<g class="station st-${r}"${pick ? ` data-r="${r}" role="button" tabindex="0" aria-label="See it as ${r.toUpperCase()}"` : ''}>${pick ? `<rect class="hit" x="${HIT[r][0]}" y="${HIT[r][1]}" width="${HIT[r][2]}" height="${HIT[r][3]}" rx="26"/>` : ''}`;
-  const at = (role, x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">${monkey(role)}</g>`;
+  const at = (role, x, y, s) => illustrated ? figure(role, ...FIGURE[role]) : `<g transform="translate(${x} ${y}) scale(${s})">${monkey(role)}</g>`;
   const wall = [];
   for (let i = 0; i < 17; i++) { const a = Math.PI * (1.02 + i * .96 / 16), x = 600 + 520 * Math.cos(a), y = 420 + 250 * Math.sin(a), n = Math.cos(a); wall.push(`<rect x="${x - 47}" y="${y - 30}" width="94" height="66" rx="13" transform="rotate(${n * 20} ${x} ${y})" fill="${i % 3 ? C.stone : '#ded6c8'}" stroke="#b9ae9c" stroke-width="4"/>`); }
   const slab = [[250, 640, 120, 44], [386, 676, 150, 44], [556, 688, 170, 46], [742, 678, 140, 44], [890, 642, 126, 44]].map(([x, y, w, h], i) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="17" fill="${i % 2 ? '#ded6c8' : C.stone}" stroke="#b9ae9c" stroke-width="4"/>`).join('');
+  const ground = illustrated ? `${figure('stone', 63, 198, 1074, 545)}${lamp(324, 180)}` : `<ellipse cx="600" cy="478" rx="566" ry="252" fill="#efe9de"/>${bush(130, 330, 1.05)}${bush(1076, 330, 1.05)}${lamp(262, 170)}${wall.join('')}
+  <ellipse cx="600" cy="466" rx="512" ry="224" fill="url(#${id}g)" stroke="#cbbfab" stroke-width="4"/>
+  <path d="M186 440Q330 408 420 470M470 640Q520 560 480 500M1010 440Q880 410 790 474M740 640Q690 566 724 506" fill="none" stroke="#d9ccb6" stroke-width="4" stroke-linecap="round"/>${slab}${bush(196, 678, .8)}${bush(1022, 676, .8)}`;
   return `<svg class="room${pick ? ' pick' : ''}" id="${id}" viewBox="0 0 1200 760" role="${pick ? 'group' : 'img'}" aria-label="Three monkeys at three workstations around one bomb: DEAF at a screen, BLIND at a control box, MUTE at the manual">
   <defs><radialGradient id="${id}g" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#fbf6ec"/><stop offset="1" stop-color="#eee4d2"/></radialGradient>
   <marker id="${id}a" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.200" markerHeight="4.200" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
-  <g class="ground"><ellipse cx="600" cy="478" rx="566" ry="252" fill="#efe9de"/>${bush(130, 330, 1.05)}${bush(1076, 330, 1.05)}${lamp(262, 170)}${wall.join('')}
-  <ellipse cx="600" cy="466" rx="512" ry="224" fill="url(#${id}g)" stroke="#cbbfab" stroke-width="4"/>
-  <path d="M186 440Q330 408 420 470M470 640Q520 560 480 500M1010 440Q880 410 790 474M740 640Q690 566 724 506" fill="none" stroke="#d9ccb6" stroke-width="4" stroke-linecap="round"/>${slab}${bush(196, 678, .8)}${bush(1022, 676, .8)}</g>
+  <g class="ground">${ground}</g>
   ${st('deaf')}<path d="M344 330h480l22 26h-524z" fill="#000" opacity=".07"/>${at('deaf', 326, 24, .335)}
-    ${desk(366, 252, 432, 96, 26, '#97a765', C.olive, C.oliveD)}
+    ${illustrated ? desk(366, 252, 432, 96, 26, '#899995', '#667c76', '#4d625d') : desk(366, 252, 432, 96, 26, '#97a765', C.olive, C.oliveD)}
     <path d="M690 236h70l14 34h-98z" fill="#33445f" stroke="${C.line}" stroke-width="5" stroke-linejoin="round"/><g transform="translate(630 66) rotate(4)"><rect x="9" y="7" width="196" height="184" rx="22" fill="#24334a" stroke="${C.line}" stroke-width="6"/><rect width="194" height="182" rx="22" fill="#44587a" stroke="${C.line}" stroke-width="6"/><rect x="16" y="15" width="162" height="152" rx="9" fill="#fffaf0" stroke="${C.line}" stroke-width="5"/><g class="scr" transform="translate(24 21) scale(.348)"></g></g>
     <path d="M516 268l74-6 12 24-82 6z" fill="#fff8ea" stroke="${C.line}" stroke-width="4" stroke-linejoin="round"/><path d="M532 273l46-4M536 281l44-3" stroke="#c9b28f" stroke-width="3.500" stroke-linecap="round"/></g>
   <g class="bomb" transform="translate(0 16)"><ellipse cx="600" cy="536" rx="138" ry="26" fill="#000" opacity=".1"/>
@@ -49,10 +53,10 @@ export function room({id = 'room', pick = false} = {}) {
     <rect x="570" y="464" width="60" height="60" rx="5" fill="#5b5650" stroke="${C.line}" stroke-width="4.500"/><circle cx="600" cy="494" r="12" fill="#e0a45a" stroke="${C.line}" stroke-width="4"/><path d="M494 442L522 460V504L494 486ZM706 442L678 460V504L706 486Z" fill="#5b5650" stroke="${C.line}" stroke-width="4" stroke-linejoin="round"/><ellipse cx="508" cy="473" rx="6" ry="9" fill="#e0a45a" stroke="${C.line}" stroke-width="3"/><ellipse cx="692" cy="473" rx="6" ry="9" fill="#e0a45a" stroke="${C.line}" stroke-width="3"/>
     ${bush(486, 548, .34)}${bush(716, 548, .34)}</g>
   ${st('blind')}${at('blind', 148, 322, .29)}
-    ${desk(172, 546, 268, 104, 28, '#cb7c5f', C.terra, C.terraD)}
+    ${illustrated ? desk(172, 546, 268, 104, 28, '#c48d65', '#9e6447', '#7d4e37') : desk(172, 546, 268, 104, 28, '#cb7c5f', C.terra, C.terraD)}
     <g><path d="M206 556h150l16 30H190z" fill="#f3dfb9" stroke="${C.line}" stroke-width="4.500" stroke-linejoin="round"/><ellipse cx="244" cy="570" rx="21" ry="8.500" fill="#a86f4b" stroke="${C.line}" stroke-width="4"/><ellipse cx="308" cy="570" rx="21" ry="8.500" fill="#a86f4b" stroke="${C.line}" stroke-width="4"/><path d="M404 570v-46" stroke="${C.line}" stroke-width="13" stroke-linecap="round"/><circle cx="404" cy="512" r="18" fill="#c64a35" stroke="${C.line}" stroke-width="5"/><circle cx="398" cy="506" r="5" fill="#fff" opacity=".6"/></g></g>
   ${st('mute')}${at('mute', 747, 311, .33)}
-    ${desk(764, 546, 296, 104, 28, '#8ea3c4', C.blue, C.blueD)}
+    ${illustrated ? desk(764, 546, 296, 104, 28, '#8d9ba7', '#6b7d8d', '#4c6270') : desk(764, 546, 296, 104, 28, '#8ea3c4', C.blue, C.blueD)}
     <g transform="translate(776 468) rotate(-3) skewX(-9)"><path d="M-7 12L-3 112Q50 98 112 114Q172 98 229 112L232 12Z" fill="#8a5a38" stroke="${C.line}" stroke-width="5" stroke-linejoin="round"/><path d="M2 104C40 92 86 94 112 108C140 94 184 92 224 104V12H2Z" fill="#e9d8b4" stroke="${C.line}" stroke-width="3.500" stroke-linejoin="round"/>
       <path d="M2 96C40 84 86 86 112 100C140 86 184 84 224 96V2C184 -10 140 -8 112 6C86 -8 40 -10 2 2Z" fill="#fffaee" stroke="${C.line}" stroke-width="4.500" stroke-linejoin="round"/><path d="M112 6V100" stroke="${C.line}" stroke-width="3" opacity=".45"/>
       <g class="pg" transform="matrix(.52 .01 0 .54 10 6)"></g><g class="pg" transform="matrix(.52 -.01 0 .54 121 8)"></g></g>
@@ -61,7 +65,7 @@ export function room({id = 'room', pick = false} = {}) {
     <path class="route r-deaf-blind" d="M476 372C446 384 428 402 420 432" stroke="${C.olive}" marker-end="url(#${id}a)"/>
     <path class="route r-deaf-mute" d="M712 372C744 382 764 398 776 424" stroke="${C.olive}" marker-end="url(#${id}a)"/>
     <path class="route r-blind-mute" d="M486 598C560 634 650 634 722 600" stroke="${C.terra}" marker-end="url(#${id}a)"/>
-    <path class="route r-mute-deaf" d="M968 300C960 226 910 184 838 178" stroke="${C.blueD}" stroke-dasharray="3 17" marker-end="url(#${id}a)"/></g>${pick ? `<g class="names" aria-hidden="true">${names()}</g>` : ''}</svg>`;
+    <path class="route r-mute-deaf" d="M968 300C960 226 910 184 838 178" stroke="${C.blueD}" stroke-dasharray="3 17" marker-end="url(#${id}a)"/></g>${pick && !illustrated ? `<g class="names" aria-hidden="true">${names()}</g>` : ''}</svg>`;
 }
 
 /* ---------- task icons ---------- */

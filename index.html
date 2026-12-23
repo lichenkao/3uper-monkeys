@@ -4,50 +4,84 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3uper Monkeys</title>
 <meta name="description" content="Can you hear what I see? A benchmark for multimodal agents that must cooperate while each one lacks a sense.">
-<link rel="stylesheet" href="assets/css/site.css"><link rel="stylesheet" href="assets/css/home.css">
+<link rel="stylesheet" href="assets/css/site.css"><link rel="stylesheet" href="assets/css/cover.css">
 </head>
 <body>
 <header class="top"></header>
-<main>
-<section class="hero wrap">
-  <div class="words">
-    <h1>Can you hear what I see?</h1>
-    <p class="sub">Benchmarking Agents under Modality Asymmetry</p>
-    <p class="who">Jing Jin<sup>1</sup>, Li-Chen Kao<sup>1</sup>, Hsuan-Chi Liu<sup>1</sup>, Chi-Jen Peng<sup>2</sup></p>
-    <p class="fine"><sup>1</sup>&nbsp;Computer Science and Information Engineering, <sup>2</sup>&nbsp;Information Management. National Taiwan University. Authors in alphabetical order.</p>
-    <p class="lead">Three copies of one model must defuse a bomb. One sees it but cannot hear, one holds the manual but cannot speak, and one can act but sees nothing. The first wrong move explodes it.</p>
-    <div class="cta"><a class="btn" href="play/">Take an agent’s place <span class="arr"></span></a><a class="lk" href="https://huggingface.co/datasets/jingjin412/3uper-monkey">Dataset</a></div>
-  </div>
-  <div class="stage" id="stage"></div>
-</section>
-
-<section class="wrap view">
-  <div class="hd"><h2 class="swash">Whose perspective?</h2><div class="pills" id="who" role="group" aria-label="Perspective"></div></div>
-  <div class="pv"><div class="txt" id="pv"></div><figure><div id="pvroom"></div><figcaption class="fine">Select a monkey to take its perspective.</figcaption></figure></div>
-  <dl class="nums"><div><dt>task types</dt><dd>7</dd></div><div><dt>puzzles in the dataset</dt><dd>1,400</dd></div><div><dt>model configurations</dt><dd>8</dd></div><div><dt>recorded team games</dt><dd>11,200</dd></div></dl>
-</section>
-
-<section class="wrap">
-  <div class="hd"><h2 class="swash">Explore the benchmark</h2><a href="benchmark/">All puzzles</a></div>
-  <div class="tasks" id="tasks"></div>
-</section>
-
-<section class="wrap find">
-  <div><h2 class="swash">The best team defuses 54.7% of its bombs</h2>
-    <p>That is Gemma 4 12B with thinking, when messages are spoken. With written transcripts instead of speech, the same team reaches 76.6%.</p>
-    <p>For six of the eight models, the most common failure is pressing a wrong key that DEAF had said out loud.</p>
-    <a class="btn ghost" href="results/">See all results</a></div>
-  <div class="bars" id="bars" role="img" aria-label="Defusal rate with speech, by model"></div>
-</section>
-
-<section class="wrap rep">
-  <div class="mini" id="mini"></div>
-  <div><h2 class="swash">Trajectory replay</h2>
-    <p>One word went wrong here. The screen says WRAP. DEAF says it correctly, but MUTE hears RAP and looks up the wrong key. Step through this game, or any of the 11,200, message by message.</p>
-    <a class="btn ghost" href="replay/?instance=word-0001&amp;model=gemma4_nothink&amp;channel=tts">Watch the full replay</a></div>
-</section>
+<main class="cover">
+  <section class="cover-panel wrap" aria-labelledby="cover-title">
+    <div class="cover-copy">
+      <h1 class="swash" id="cover-title">Can you hear<br>what I see?</h1>
+      <p class="cover-subtitle">Benchmarking Agents under Modality Asymmetry</p>
+      <p class="cover-authors">Jing Jin, Li-Chen Kao, Hsuan-Chi Liu, Chi-Jen Peng</p>
+      <a class="cover-dataset" href="https://huggingface.co/datasets/jingjin412/3uper-monkey">Dataset</a>
+      <a class="btn" href="play/">Take an agent’s place <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="cover-scene">
+      <div class="cover-map">
+        <img src="assets/figs/main.webp" width="1448" height="1086" alt="Three monkeys around a stone puzzle, with DEAF at a screen, BLIND at the controls, and MUTE reading a manual." fetchpriority="high">
+        <svg class="cover-routes" viewBox="0 0 1448 1086" aria-hidden="true">
+          <defs>
+            <marker id="cover-arrow" viewBox="0 0 20 20" refX="16" refY="10" markerWidth="36" markerHeight="36" markerUnits="userSpaceOnUse" orient="auto" overflow="visible">
+              <path d="M2 2 18 10 2 18Z" fill="context-stroke" stroke="#fffdf8" stroke-width="2" stroke-linejoin="round"/>
+            </marker>
+            <path id="cover-deaf-blind" d="M632 449C558 435 491 471 442 526"/>
+            <path id="cover-deaf-mute" d="M857 453C901 448 944 476 975 514"/>
+            <path id="cover-blind-mute" d="M580 798C659 847 733 849 813 801"/>
+            <path id="cover-mute-deaf" d="M983 491C1051 406 1033 337 946 303"/>
+          </defs>
+          <g class="cover-route" data-agents="deaf blind">
+            <use class="route-halo" href="#cover-deaf-blind"/><use class="route-line" href="#cover-deaf-blind"/>
+          </g>
+          <g class="cover-route" data-agents="deaf mute">
+            <use class="route-halo" href="#cover-deaf-mute"/><use class="route-line" href="#cover-deaf-mute"/>
+          </g>
+          <g class="cover-route" data-agents="blind mute">
+            <use class="route-halo" href="#cover-blind-mute"/><use class="route-line" href="#cover-blind-mute"/>
+          </g>
+          <g class="cover-route written" data-agents="mute deaf">
+            <use class="route-halo" href="#cover-mute-deaf"/><use class="route-line" href="#cover-mute-deaf"/>
+          </g>
+        </svg>
+      </div>
+      <div class="cover-roles" role="group" aria-label="Choose an agent">
+        <button class="tag deaf cover-role" type="button" data-role="deaf" aria-pressed="false" aria-controls="cover-rules">DEAF</button>
+        <button class="tag blind cover-role" type="button" data-role="blind" aria-pressed="false" aria-controls="cover-rules">BLIND</button>
+        <button class="tag mute cover-role" type="button" data-role="mute" aria-pressed="false" aria-controls="cover-rules">MUTE</button>
+      </div>
+    </div>
+    <div class="cover-rules" id="cover-rules" aria-live="polite" aria-atomic="true">
+      <p class="cover-prompt">Choose an agent to see its rules and who it can talk to.</p>
+      <div class="cover-rule" data-rule="deaf" hidden>
+        <h2>DEAF’s rules</h2>
+        <dl>
+          <dt>Reads</dt><dd>The puzzle and MUTE’s written notes.</dd>
+          <dt>Speaks to</dt><dd>BLIND and MUTE.</dd>
+          <dt>Cannot</dt><dd>Hear speech, see the manual, or operate the controls.</dd>
+        </dl>
+      </div>
+      <div class="cover-rule" data-rule="blind" hidden>
+        <h2>BLIND’s rules</h2>
+        <dl>
+          <dt>Hears</dt><dd>DEAF’s speech.</dd>
+          <dt>Speaks to</dt><dd>MUTE.</dd>
+          <dt>Can act</dt><dd>Only BLIND can operate the controls, using their labels.</dd>
+          <dt>Cannot</dt><dd>See the puzzle, the manual, or written notes.</dd>
+        </dl>
+      </div>
+      <div class="cover-rule" data-rule="mute" hidden>
+        <h2>MUTE’s rules</h2>
+        <dl>
+          <dt>Reads</dt><dd>The manual.</dd>
+          <dt>Hears</dt><dd>DEAF and BLIND.</dd>
+          <dt>Writes to</dt><dd>DEAF.</dd>
+          <dt>Cannot</dt><dd>Speak, see the puzzle, or operate the controls.</dd>
+        </dl>
+      </div>
+      <div class="cover-key" hidden><span>Speech</span><span>Written notes</span></div>
+    </div>
+  </section>
 </main>
-<footer></footer>
-<script type="module" src="assets/js/home.js"></script>
+<script type="module" src="assets/js/cover.js"></script>
 </body>
 </html>

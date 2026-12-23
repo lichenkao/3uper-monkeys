@@ -41,10 +41,12 @@ export const iid = (t, n) => `${t}-${String(n).padStart(4, '0')}`;
 
 /* ---------- header, footer ---------- */
 const here = document.documentElement.dataset.page;
-const NAV = [['home', '', 'Overview'], ['benchmark', 'benchmark/', 'Benchmark'], ['play', 'play/', 'Playground'], ['replay', 'replay/', 'Replay'], ['results', 'results/', 'Results']];
+const NAV = [['overview', 'overview/', 'Overview'], ['benchmark', 'benchmark/', 'Benchmark'], ['play', 'play/', 'Playground'], ['replay', 'replay/', 'Replay'], ['results', 'results/', 'Results']];
 const home = BASE || './';
-$('header.top').innerHTML = `<div class="wrap"><a class="brand" href="${home}">${logo()}3uper Monkeys</a><nav aria-label="Main">${NAV.map(([k, h, n]) => `<a href="${k === 'home' ? home : BASE + h}"${k === here ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav></div>`;
-$('footer').innerHTML = `<div class="wrap"><a class="brand" href="${home}">${logo()}3uper Monkeys</a><p class="fine">A cooperative bomb-defusal benchmark for agents under modality asymmetry. Voices on this site are the experiment’s messages, synthesized again with the same Kokoro voices.</p><a href="https://huggingface.co/datasets/jingjin412/3uper-monkey">Dataset</a></div>`;
+const nav = `<nav aria-label="Main">${NAV.map(([k, h, n]) => `<a href="${BASE + h}"${k === here ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`;
+$('header.top').innerHTML = `<div class="wrap"><a class="brand" href="${home}">${logo()}3uper Monkeys</a>${nav}</div>`;
+const footer = $('footer');
+if (footer) footer.innerHTML = `<div class="wrap"><a class="brand" href="${home}">${logo()}3uper Monkeys</a><p class="fine">A cooperative bomb-defusal benchmark for agents under modality asymmetry. Voices on this site are the experiment’s messages, synthesized again with the same Kokoro voices.</p><a href="https://huggingface.co/datasets/jingjin412/3uper-monkey">Dataset</a></div>`;
 
 /* ---------- tooltip: any element with data-tip ---------- */
 const tip = document.body.appendChild(Object.assign(document.createElement('div'), {id: 'tip'}));

@@ -8,8 +8,8 @@ const BEATS = [   // checked against the recording below; nothing is shown if a 
   [1, 'd', 'I see four wires: W1 is green, W2 is black, W3 is yellow, and W4 is white. The lamp is blue.', 'deaf-blind deaf-mute', 'DEAF says it out loud'],
   [2, 'm', 'Cut W2', 'mute-deaf', 'MUTE looks it up and writes'], [3, 'd', 'Cut W2.', 'deaf-blind deaf-mute', 'DEAF reads the note to BLIND'], [4, 'a', 'cut(W2)', 'none', 'BLIND acts, and the bomb is defused']];
 const stage = $('#stage');
-stage.innerHTML = '<div class="art">' + room({id: 'hero'}) +
-  `<div class="lab l-deaf">${tag('deaf')}<p>sees the bomb, reads notes, speaks</p></div><div class="lab l-blind">${tag('blind')}<p>hears, speaks, and is the only one who acts</p></div><div class="lab l-mute">${tag('mute')}<p>has the manual, hears, writes notes</p></div></div>` +
+stage.innerHTML = '<div class="art">' + room({id: 'hero', illustrated: true}) +
+  `<div class="legend"><div class="lab l-deaf">${tag('deaf')}<p>Sees the bomb, reads notes, and speaks.</p></div><div class="lab l-blind">${tag('blind')}<p>Hears and speaks. Only BLIND can act.</p></div><div class="lab l-mute">${tag('mute')}<p>Reads the manual, hears both agents, and writes notes.</p></div></div></div>` +
   `<div class="beat"><p id="beat"><small>A real game, step by step</small>Loading</p><button class="icb" id="hold" aria-label="Pause the animation"></button></div>`;
 (async () => {
   const g = (await load(`episodes/${G.id}.json`)).games[`${G.m}/tts`];
@@ -24,7 +24,7 @@ stage.innerHTML = '<div class="art">' + room({id: 'hero'}) +
 })().catch(e => { console.error(e); $('.beat').remove(); });
 
 /* ---------- whose perspective ---------- */
-$('#pvroom').innerHTML = room({id: 'pvr', pick: true});
+$('#pvroom').innerHTML = room({id: 'pvr', pick: true, illustrated: true});
 const VIEW = {
   deaf: ['DEAF sees the bomb and reads what MUTE writes. It hears nothing, not even whether its own words arrived.', [['eye', 'The bomb'], ['note', 'Notes from MUTE'], ['noear', 'No voices', 1], ['nosay', 'No manual', 1]], 'In round 3 of this game, DEAF had received', 'Cut W2', ''],
   blind: ['BLIND hears DEAF, and only BLIND can touch the bomb. It never sees the bomb, the manual or a note.', [['ear', 'DEAF’s voice'], ['hand', 'The bomb’s keys, by label'], ['noeye', 'No pictures', 1], ['noeye', 'No notes', 1]], 'In round 4 of this game, BLIND had just heard', 'Cut W2.', '3d'],
@@ -36,7 +36,7 @@ $('#pvr').onclick = e => { const g = e.target.closest('[data-r]'); if (g) show(g
 $('#pvr').onkeydown = e => { const g = e.target.closest('[data-r]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); show(g.dataset.r); } };
 
 /* ---------- tasks, bars ---------- */
-$('#tasks').innerHTML = TASKS.map(t => `<a href="benchmark/?task=${t}"><span>${taskIcon(t)}</span>${TASK[t][0]}</a>`).join('');
+$('#tasks').innerHTML = TASKS.map(t => `<a href="${BASE}benchmark/?task=${t}"><span>${taskIcon(t)}</span>${TASK[t][0]}</a>`).join('');
 load('results/aggregate.json').then(a => {
   const rows = a.models.map(m => [m, a.runs[`${m}/tts`].win / 7]).sort((x, y) => y[1] - x[1]);
   $('#bars').innerHTML = rows.map(([m, v]) => `<div data-tip="${mname(m)}: ${Math.round(v * 7)} of 700 games defused with speech"><span>${mname(m)}</span><i style="width:${v / 60 * 100}%"></i><b>${pct(v)}%</b></div>`).join('');
@@ -44,7 +44,7 @@ load('results/aggregate.json').then(a => {
 
 /* ---------- mini replay ---------- */
 const M = {id: 'word-0001', m: 'gemma4_nothink'};
-$('#mini').innerHTML = `<div class="pic">${room({id: 'mr'})}<button class="bigplay" aria-label="Play this game with voices">${icon('play')}</button></div><div class="cap"><p><small>word-0001, Gemma 4 12B without thinking, speech</small>The screen says WRAP. The right key is H4.</p></div>`;
+$('#mini').innerHTML = `<div class="pic">${room({id: 'mr', illustrated: true})}<button class="bigplay" aria-label="Play this game with voices">${icon('play')}</button></div><div class="cap"><p><small>word-0001, Gemma 4 12B without thinking, speech</small>The screen says WRAP. The right key is H4.</p></div>`;
 load('tasks/samples.json').then(s => { fill($('#hero'), s[G.id]); fill($('#pvr'), s[G.id]); fill($('#mr'), s[M.id]); }).catch(e => console.error(e));   // without it the scenes still work, with an empty screen
 let playing = 0;
 $('.bigplay').onclick = async () => {
