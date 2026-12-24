@@ -9,43 +9,45 @@
 <body>
 <header class="top"></header>
 <main>
-<section class="hero wrap">
+<section class="cover"><div class="hero wrap">
   <div class="words">
-    <h1>Can you hear what I see?</h1>
+    <h1>Can you hear <span>what I see?</span></h1>
     <p class="sub">Benchmarking Agents under Modality Asymmetry</p>
-    <p class="who">Jing Jin<sup>1</sup>, Li-Chen Kao<sup>1</sup>, Hsuan-Chi Liu<sup>1</sup>, Chi-Jen Peng<sup>2</sup></p>
-    <p class="fine"><sup>1</sup>&nbsp;Computer Science and Information Engineering, <sup>2</sup>&nbsp;Information Management. National Taiwan University. Authors in alphabetical order.</p>
     <p class="lead">Three copies of one model must defuse a bomb. One sees it but cannot hear, one holds the manual but cannot speak, and one can act but sees nothing. The first wrong move explodes it.</p>
     <div class="cta"><a class="btn" href="play/">Take an agent’s place <span class="arr"></span></a><a class="lk" href="https://huggingface.co/datasets/jingjin412/3uper-monkey">Dataset</a></div>
+    <div class="who"><p>Jing Jin<sup>1</sup>, Li-Chen Kao<sup>1</sup>, Hsuan-Chi Liu<sup>1</sup>, Chi-Jen Peng<sup>2</sup></p>
+      <p class="aff"><span><sup>1</sup>&#8202;Computer Science and Information Engineering,</span> <span><sup>2</sup>&#8202;Information Management, National Taiwan University</span></p></div>
   </div>
   <div class="stage" id="stage"></div>
-</section>
+</div></section>
 
-<section class="wrap view">
-  <div class="hd"><h2 class="swash">Whose perspective?</h2><div class="pills" id="who" role="group" aria-label="Perspective"></div></div>
+<section class="chap band" aria-labelledby="c1"><div class="wrap view">
+  <p class="kicker">01 · How it works</p>
+  <div class="hd"><h2 class="swash" id="c1">Whose perspective?</h2><div class="pills" id="who" role="group" aria-label="Perspective"></div></div>
   <div class="pv"><div class="txt" id="pv"></div><figure><div id="pvroom"></div><figcaption class="fine">Select a monkey to take its perspective.</figcaption></figure></div>
   <dl class="nums"><div><dt>task types</dt><dd>7</dd></div><div><dt>puzzles in the dataset</dt><dd>1,400</dd></div><div><dt>model configurations</dt><dd>8</dd></div><div><dt>recorded team games</dt><dd>11,200</dd></div></dl>
-</section>
+</div></section>
 
-<section class="wrap">
-  <div class="hd"><h2 class="swash">Explore the benchmark</h2><a href="benchmark/">All puzzles</a></div>
+<section class="chap" aria-labelledby="c2"><div class="wrap">
+  <p class="kicker">02 · The benchmark</p>
+  <div class="hd"><h2 class="swash" id="c2">Seven kinds of puzzle</h2><a href="benchmark/">All puzzles</a></div>
   <div class="tasks" id="tasks"></div>
-</section>
+</div>
 
-<section class="wrap find">
+<div class="wrap find">
   <div><h2 class="swash">The best team defuses 54.7% of its bombs</h2>
     <p>That is Gemma 4 12B with thinking, when messages are spoken. With written transcripts instead of speech, the same team reaches 76.6%.</p>
     <p>For six of the eight models, the most common failure is pressing a wrong key that DEAF had said out loud.</p>
     <a class="btn ghost" href="results/">See all results</a></div>
   <div class="bars" id="bars" role="img" aria-label="Defusal rate with speech, by model"></div>
-</section>
+</div></section>
 
-<section class="wrap rep">
+<section class="chap band" aria-labelledby="c3"><div class="wrap rep">
   <div class="mini" id="mini"></div>
-  <div><h2 class="swash">Trajectory replay</h2>
+  <div><p class="kicker">03 · Replay</p><h2 class="swash" id="c3">Trajectory replay</h2>
     <p>One word went wrong here. The screen says WRAP. DEAF says it correctly, but MUTE hears RAP and looks up the wrong key. Step through this game, or any of the 11,200, message by message.</p>
     <a class="btn ghost" href="replay/?instance=word-0001&amp;model=gemma4_nothink&amp;channel=tts">Watch the full replay</a></div>
-</section>
+</div></section>
 </main>
 <footer></footer>
 <script type="module" src="assets/js/home.js"></script>
